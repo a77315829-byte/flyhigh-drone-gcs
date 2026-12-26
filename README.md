@@ -1,10 +1,14 @@
 # FLYHIGH Drone GCS
 
-**자연어 의도와 규칙 계산을 결합한 드론 관제 교육 도구**
+**교육용 드론 관제 프로그램을 단독 개발해 비행 전에 복귀 후 예상 배터리 잔량을 점검하도록 했습니다.**
 
-시뮬레이터 실행부터 연결, 상태 HUD, 목표 이동과 복귀, 실습 기록까지 한 화면 흐름으로 연결했습니다.
+MAVLink 상태를 화면에 표시하고 예상 잔량이 교육용 기준에 못 미치면 명령을 차단했습니다. 명령과 기체 상태는 CSV로 기록했습니다. 원본은 ArduPilot SITL에서 시험했습니다.
 
-2026 | 개인 프로젝트 · 단독 개발 | 프로그램 저작권 등록  
+[모의 비행](https://project-lab.wjddn5829.chatgpt.site/#flight) · [핵심 코드](flyhigh_gcs.py#L3437-L3551) · [전체 포트폴리오](https://github.com/a77315829-byte/ai-engineer-portfolio)
+
+> 웹에서는 비행 상태를 모의 계산합니다. 실제 기체나 SITL에 연결하지 않습니다.
+
+2026 | 개인 프로젝트 · 단독 개발 | 관제 화면 · 복귀 잔량 점검 · 실습 기록  
 `Python · Tkinter · pymavlink · ArduPilot SITL · Ollama · CSV`
 
 ![코드를 기준으로 정리한 처리 흐름](docs/portfolio/architecture.png)
@@ -35,5 +39,3 @@
 [전체 프로그램](flyhigh_gcs.py)
 
 ArduPilot SITL 실행 파일과 DLL은 별도로 준비해야 합니다. 준비·실행·명령별 조건은 [기술 문서](README_DETAILS.md)를 참고합니다.
-
-화면·구성도는 설명을 위한 자료이며, 구성도는 현재 코드의 처리 흐름을 정리한 것입니다. 실험 수치와 본인 기여 범위는 위에 명시한 기준으로 해석합니다.
